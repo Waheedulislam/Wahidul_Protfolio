@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Palette derived from the profile photo's deep indigo/violet backdrop */
+  --background: 0 0% 100%;
+  --foreground: 253 25% 11%;
+  --muted: 250 22% 96%;
+  --muted-foreground: 252 10% 42%;
+  --border: 250 16% 89%;
+  --card: 0 0% 100%;
+  --card-foreground: 253 25% 11%;
+  --accent: 256 62% 56%;
+  --accent-foreground: 0 0% 100%;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 253 38% 8%;
+  --foreground: 250 20% 93%;
+  --muted: 253 30% 13%;
+  --muted-foreground: 250 12% 68%;
+  --border: 253 24% 19%;
+  --card: 253 32% 10%;
+  --card-foreground: 250 20% 93%;
+  --accent: 256 75% 68%;
+  --accent-foreground: 253 38% 8%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.container-px {
+  @apply mx-auto max-w-6xl px-6;
+}
+
+.section-eyebrow {
+  @apply mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-accent;
+}
